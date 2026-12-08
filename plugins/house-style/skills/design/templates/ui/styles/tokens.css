@@ -1,0 +1,107 @@
+/*
+ * The palette. Dark is the default on :root; light re-points the same names under .light.
+ * To rebrand, replace the --brand-* scale and the roles that read it (primary, ring, sidebar-accent*,
+ * brand-soft*), then re-tint the light neutrals toward the new hue. Keep every name.
+ */
+
+:root {
+  --brand-950: #0a1f1a;
+  --brand-900: #0f2e25;
+  --brand-700: #145c42;
+  --brand-600: #1a7a58;
+  --brand-500: #22996e;
+  --brand-400: #3fb189;
+  --brand-300: #5dcaa5;
+  --brand-50: #e1f5ee;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.5rem;
+
+  --elevation-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --elevation-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --elevation-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --elevation-lg: 0 24px 80px rgba(0, 0, 0, 0.7), 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  --background: #161616;
+  --foreground: #efefef;
+  --muted: #191919;
+  --muted-foreground: #989898;
+  --card: #1d1d1d;
+  --card-foreground: #efefef;
+  --popover: #232323;
+  --popover-foreground: #efefef;
+  --accent: #2c2c2c;
+  --accent-foreground: #efefef;
+  --secondary: #303030;
+  --secondary-foreground: #efefef;
+  --border: #2e2e2e;
+  --input: #424242;
+
+  --primary: #22996e;
+  --primary-foreground: #ffffff;
+  --ring: #22996e;
+
+  --sidebar: #161616;
+  --sidebar-foreground: #efefef;
+  --sidebar-border: #272727;
+  --sidebar-accent: #183028;
+  --sidebar-accent-foreground: #5dcaa5;
+
+  --brand-soft: rgba(34, 153, 110, 0.18);
+  --brand-soft-foreground: #5dcaa5;
+  --violet-soft: rgba(138, 111, 176, 0.22);
+  --violet-soft-foreground: #b59ce0;
+
+  --success: #22996e;
+  --warning: #e5a30f;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --info: #2563eb;
+}
+
+.light {
+  color-scheme: light;
+
+  --elevation-xs: 0 1px 2px rgba(24, 44, 34, 0.1);
+  --elevation-sm: 0 1px 3px rgba(24, 44, 34, 0.14), 0 1px 2px rgba(24, 44, 34, 0.08);
+  --elevation-md: 0 4px 12px rgba(24, 44, 34, 0.14), 0 2px 4px rgba(24, 44, 34, 0.08);
+  --elevation-lg: 0 12px 32px rgba(24, 44, 34, 0.18), 0 4px 8px rgba(24, 44, 34, 0.1);
+
+  --background: #d6ddd8;
+  --foreground: #171c19;
+  --muted: #ccd4ce;
+  --muted-foreground: #4f5a53;
+  --card: #e2e9e4;
+  --card-foreground: #171c19;
+  --popover: #e7eee8;
+  --popover-foreground: #171c19;
+  --accent: #c3ccc5;
+  --accent-foreground: #171c19;
+  --secondary: #c3ccc5;
+  --secondary-foreground: #171c19;
+  --border: #b0bab3;
+  --input: #a4afa8;
+
+  --primary: #1a7a58;
+  --primary-foreground: #f3f7f4;
+  --ring: #22996e;
+
+  --sidebar: #e2e9e4;
+  --sidebar-foreground: #171c19;
+  --sidebar-border: #c3ccc5;
+  --sidebar-accent: #cde7d8;
+  --sidebar-accent-foreground: #0f2e25;
+
+  --brand-soft: #c7e1d0;
+  --brand-soft-foreground: #166b4e;
+  --violet-soft: #d4cee6;
+  --violet-soft-foreground: #523585;
+
+  --success: #1a7a58;
+  --warning: #b7820b;
+  --destructive: #dc2626;
+  --destructive-foreground: #f7f2f2;
+  --info: #2563eb;
+}
