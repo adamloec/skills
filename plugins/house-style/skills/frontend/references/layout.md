@@ -36,7 +36,6 @@ src/
 │   │   └── login/page.tsx
 │   ├── (app)/                 route group: authenticated; the guard lives in its layout
 │   │   ├── layout.tsx         auth guard, store seeds, shell
-│   │   ├── loading.tsx        one loading boundary for the group
 │   │   ├── error.tsx          one error boundary: retry or go home, never a dead end
 │   │   ├── <feature>/page.tsx
 │   │   ├── <feature>/[<entity>Id]/page.tsx

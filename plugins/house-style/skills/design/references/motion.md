@@ -23,7 +23,7 @@ Production CSS may minify `250ms` to `.25s`; parse units when reading them in JS
 
 | Utility | What it does | Used by |
 |---|---|---|
-| `animate-fade-in` / `animate-fade-out` | opacity, base in / fast out | scrims, a status change, each page as it arrives |
+| `animate-fade-in` / `animate-fade-out` | opacity, base in / fast out | scrims, a status change |
 | `animate-fade-in-delayed` | hidden for 200ms, then fades in | loaders — a fast wait never flashes one |
 | `animate-dialog-in` / `animate-dialog-out` | opacity + scale from 0.97 | dialogs and modals |
 | `animate-anchored` | opacity + scale 0.97 + 4px rise from the side it opens on, reversing on close | every menu, select, popover, combobox and tooltip (reads Radix `data-side` / `data-state`) |
@@ -37,6 +37,11 @@ literal in a component.
 
 ## What to reach for
 
+- **Pages crossfade.** A navigation keeps the page on screen until the next one is ready, then the
+  shell's region crossfades to it (`PageTransition`: React's `ViewTransition` over the browser's
+  View Transitions API, the `page` class in `globals.css`, `duration-base` + `ease-out`). It runs
+  only when the shell's `pageKey` changes, never on a refresh. No route loader, no fade-in on
+  arrival; a browser without view transitions swaps in one cut, still never through a blank.
 - **A block that comes and goes** — a banner, a progress card, a disclosure's body, an inline
   error — is a `Reveal`. It grows to its height and fades, keeps showing its last content while it
   collapses, and is inert when closed. Put its spacing on `className` (`pt-3`), not on a parent's

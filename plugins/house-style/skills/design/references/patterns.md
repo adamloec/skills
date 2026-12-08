@@ -145,7 +145,7 @@ Every list, card and page has all of these. Design them before the happy path.
 |---|---|
 | **First run** — nothing exists yet | inside the same card the rows will fill (so the page previews its structure): the kind's large tile `size-12 rounded-xl`, a 14px `font-medium text-foreground/80` "No projects yet", one line at `text-[12.5px] leading-relaxed text-muted-foreground/60 max-w-[340px]` saying how to start, and the create action `mt-6`. For someone who cannot create, the line says who can and the action is absent |
 | **No matches** — filters hide everything | `SearchX mx-auto size-5 text-muted-foreground/30 strokeWidth 1.5`, "No projects match your search." at `mt-2.5 text-[13px] text-muted-foreground/70`, and "Clear filters" (`mt-2 text-[12px] font-medium text-primary`) that resets search and chips together |
-| **Loading a route** | the delayed loader in the column; pages render with their data, so there are no skeleton rows on navigation |
+| **Loading a route** | nothing new: the page on screen stays until the next is ready, then crossfades to it (`PageTransition`). No route `loading.tsx`, no skeleton rows on navigation |
 | **Loading a panel** | a `Skeleton` or a centred `min-h-[280px]` loader inside the panel only |
 | **Pending** | the row (`busy`) or the button that acted ("Saving…", disabled), shown only once the action has run 150ms and held 400ms after it ends (`useLinger`) — never a dimmed page |
 | **Live** | in-flight rows spin or pulse; figures that change count and settle; the list keeps its order until the viewer acts |

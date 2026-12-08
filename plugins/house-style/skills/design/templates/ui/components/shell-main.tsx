@@ -31,8 +31,8 @@ export function ShellFooter() {
 
 /**
  * The shell's main column: the one region that scrolls, with no scrollbar, holding the page in a
- * centred `max-w-5xl` reading column that is the `page` container. Each page fades in as it
- * arrives.
+ * centred `max-w-5xl` reading column that is the `page` container. The shell wraps it in
+ * `PageTransition`, so one page crossfades to the next.
  */
 export function ShellMain({ footer, className, children }: { footer?: ReactNode; className?: string; children: ReactNode }) {
   return (

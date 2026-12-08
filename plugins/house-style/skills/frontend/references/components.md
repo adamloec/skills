@@ -98,8 +98,11 @@ and chat anatomy, the motion values — is the **design** skill's (`house-style:
 ## States
 
 - **Loading:**
-  - One `loading.tsx` at the route-group root.
   - Pages are `force-dynamic` and await their data.
+  - A navigation keeps the page on screen until the next is ready, then crossfades to it. The
+    shell wraps its main column in `ui/components/page-transition.tsx` with `pageKey={pathname}`
+    (React's `ViewTransition`; the crossfade is the `page` class in `globals.css`).
+  - No route `loading.tsx`: it puts a loader up the moment a link is clicked, then the page.
   - Don't scatter `<Suspense>`.
 - **Pending stays where the action happened:** on the row or button that acted, debounced so
   it doesn't flash. Never dim the whole page. Use a full overlay only for a scope switch.

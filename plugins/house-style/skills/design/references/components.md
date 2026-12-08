@@ -443,8 +443,15 @@ data; skeletons are for a panel that loads on open.
 
 ### Loader (recipe)
 
-The route-level fallback is the product mark animating in the centre of the column, appearing only
-after 200ms (`animate-fade-in-delayed`), so a fast navigation never flashes it.
+For a screen or panel waiting on something of its own: the product mark animating in the centre of
+the column, appearing only after 200ms (`animate-fade-in-delayed`), so a short wait never flashes
+it. Never a route's `loading.tsx`: a navigation keeps the page up and crossfades.
+
+### PageTransition ✓ `page-transition.tsx`
+
+Wraps the shell's region (the main column, or chat and the page together). `pageKey` names the page
+on screen, the pathname; when a navigation changes it the region crossfades to the new page, and
+any other render leaves it still.
 
 ### Reveal ✓ `reveal.tsx`
 

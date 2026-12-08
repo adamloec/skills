@@ -132,8 +132,21 @@
   display: none;
 }
 
+/* A navigation crossfades from one page to the next (`PageTransition`). The page on screen stays
+ * until the next is ready; then the shell's region, captured as a view transition of class `page`,
+ * fades across with the browser's own blend, so the two never dip through the background. The
+ * rest of the window stays live, and clicks pass through the overlay to it. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.page) {
+  animation-duration: var(--transition-duration-base);
+  animation-timing-function: var(--ease-out);
+}
+
 /* Reduced motion completes every motion instantly instead of switching it off, so whatever an
- * animation reveals still ends up revealed. */
+ * animation reveals still ends up revealed. A browser that does not know the view-transition
+ * pseudo-elements drops a selector list that names them, so they have a rule of their own. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -142,6 +155,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
   }
 }
 
@@ -167,9 +185,5 @@
     background: var(--background);
     color: var(--foreground);
     font-synthesis: none;
-  }
-
-  [data-slot="page-content"] > * {
-    animation: var(--animate-fade-in);
   }
 }

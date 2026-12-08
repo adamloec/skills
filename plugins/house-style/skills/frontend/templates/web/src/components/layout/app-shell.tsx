@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS } from "@/lib/nav-config";
+import { PageTransition } from "@/ui/components/page-transition";
 import { cn } from "@/ui/utils";
 
-/** The authenticated chrome: a navigation rail and the page beside it. */
+/**
+ * The authenticated chrome: a navigation rail and the page beside it. A navigation keeps the page
+ * on screen until the next is ready, then crossfades to it.
+ */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (
@@ -32,7 +36,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           );
         })}
       </nav>
-      <main className="min-w-0 flex-1">{children}</main>
+      <PageTransition pageKey={pathname}>
+        <main className="min-w-0 flex-1">{children}</main>
+      </PageTransition>
     </div>
   );
 }

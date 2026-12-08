@@ -20,6 +20,11 @@ The frame every page sits in, and how a page opens.
 - `flex h-screen overflow-hidden`: the sidebar, then the main column. **There is no top bar.**
   Identity, search and settings live in the sidebar; the page owns everything to its right.
 - The main column is the only thing that scrolls. It shows no scrollbar.
+- A navigation keeps the page on screen until the next one is ready, then the main column
+  crossfades to it: the shell wraps it in `ui/components/page-transition.tsx` with
+  `pageKey={pathname}`. Only a change of the key moves, so a refresh or a filter in the query holds
+  still. A shell that holds chat beside the page wraps both in one, and counts chat as one page.
+  There is no route `loading.tsx`: it would put a loader up the moment a link is clicked.
 
 ## The sidebar
 
@@ -55,8 +60,6 @@ waiting on the person, a red or brand dot for unread outcomes.
 ```
 
 - `max-w-5xl` (1024px) reading column, centred, 24px gutters.
-- Each page fades in as it arrives (the `page-content` rule in `globals.css`): a navigation settles
-  in, a refresh of the same page does not replay it.
 - After the page: `mt-auto h-12` of room, then the footer, which sticks to the bottom of the window
   and has a 24px fade above it so content dissolves as it passes under.
 - The footer itself: `border-t border-border/40 pb-6 pt-3.5 font-mono text-[11.5px] tabular-nums

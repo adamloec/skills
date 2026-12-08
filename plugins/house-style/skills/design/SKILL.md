@@ -40,8 +40,8 @@ hue (`references/foundations.md`, "Rebranding"). Keep every token **name**.
    `TooltipProvider`, `ConfirmProvider` and sonner's `<Toaster position="bottom-right" />` once in
    the app's providers.
 3. Set the brand (above). Stamp `.light` on `<html>` from a cookie for light mode; dark is `:root`.
-4. Build the frame from `ui/components/sidebar.tsx` + `ui/components/shell-main.tsx`
-   (`references/layout.md`).
+4. Build the frame from `ui/components/sidebar.tsx` + `ui/components/shell-main.tsx`, the main
+   column wrapped in `ui/components/page-transition.tsx` (`references/layout.md`).
 5. Build each page from a pattern. `templates/examples/` holds finished pages written only
    against `templates/ui/` (imported as `@/ui/…`) and sample data: an index list
    (`projects-page.tsx`), a detail page (`project-detail.tsx`), a dashboard (`activity-page.tsx`),
@@ -109,9 +109,10 @@ name, status cell, mono figure cells, right-aligned time, hover actions) → sta
     from `opacity-0 group-hover:opacity-100` (and stay visible while their menu is open).
 11. **Motion from tokens only.** 150 / 250 / 500ms, `ease-out` in, `ease-in` out. Something that
     appears while watched grows in (`Reveal`); pending shows on the row or button that acted,
-    delayed so it never flashes; nothing dims the page.
+    delayed so it never flashes; nothing dims the page. A navigation keeps the page up until the
+    next is ready, then crossfades to it; there is no route loader.
 12. **Every state is designed.** First run (tile + one line + the action, inside the same card the
-    rows will fill), no matches (`SearchX` + "Clear filters"), loading (delayed loader), inline error
+    rows will fill), no matches (`SearchX` + "Clear filters"), loading (a delayed loader in a panel), inline error
     (tinted alert), destructive (confirm dialog + danger zone).
 13. **The page has no visible scrollbar,** content fades out under pinned chrome, and no card edge
     ever lines up with a pinned fill.
