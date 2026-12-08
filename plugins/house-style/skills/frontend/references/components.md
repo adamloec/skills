@@ -66,6 +66,9 @@
 
 ## Styling (Tailwind v4)
 
+These are the code rules. The visual language itself — palette roles, type scale, surfaces, page
+and chat anatomy, the motion values — is the **design** skill's (`house-style:design`).
+
 - **Semantic tokens only:**
   - `bg-background`, `bg-card`, `bg-muted`, `bg-accent`, `bg-primary`
   - `text-foreground`, `text-muted-foreground`, `text-destructive`

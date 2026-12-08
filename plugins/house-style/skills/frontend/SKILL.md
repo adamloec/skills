@@ -37,7 +37,8 @@ Query/SWR until a page proves it needs one.
    Rename it to the app's first real feature, or use it as the pattern and delete it.
 3. `src/auth.ts` is the single auth seam and ships failing closed (no token, so every page
    redirects to `/login`). Wire the session layer into it (see `references/data.md`, "Auth").
-4. Replace the neutral palette in `src/ui/styles/tokens.css` with the app's brand. Keep the
+4. Give it the house look: copy the **design** skill's `templates/ui/` over `src/ui/`
+   (`house-style:design`, "New app"), then set the brand in `src/ui/styles/tokens.css`. Keep the
    token **names**.
 5. Add features one at a time (`references/layout.md`, "Adding a feature").
 6. `pnpm install && pnpm lint && pnpm typecheck && pnpm check:colors && pnpm build` must pass.
@@ -55,6 +56,7 @@ them: see `references/packages.md`.
 | any new file: directives, imports, exports, docs, formatting | `references/file-anatomy.md` |
 | naming files, components, props, hooks, stores, actions, constants | `references/naming.md` |
 | components, composition, Tailwind, tokens, loading/empty/error states | `references/components.md` |
+| what anything looks like: palette, type, spacing, page and chat anatomy, motion values, wording | the **design** skill (`house-style:design`) |
 | RSC reads, server actions, API client, route handlers, auth seam | `references/data.md` |
 | Zustand, seeded stores, first paint, URL state, cookies, context | `references/state.md` |
 | wire types, unions, `interface` vs `type` | `references/types.md` |

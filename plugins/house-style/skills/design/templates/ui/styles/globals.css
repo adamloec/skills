@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * When ui becomes a package, add an `@source` directive here pointing at its components folder,
+ * so the consumer's Tailwind scanner keeps the classes used only inside the package.
+ */
+
+@theme inline {
+  --color-brand-950: var(--brand-950);
+  --color-brand-900: var(--brand-900);
+  --color-brand-700: var(--brand-700);
+  --color-brand-600: var(--brand-600);
+  --color-brand-500: var(--brand-500);
+  --color-brand-400: var(--brand-400);
+  --color-brand-300: var(--brand-300);
+  --color-brand-50: var(--brand-50);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-soft-foreground: var(--violet-soft-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+}
+
+/*
+ * Motion. The one place durations and curves are decided:
+ *   duration-fast 150ms  hover, press, exits, anything anchored to the pointer
+ *   duration-base 250ms  enters, reveals, a surface opening
+ *   duration-slow 500ms  progress and values settling
+ *   ease-out enters and moves; ease-in exits; ease-in-out between two resting places.
+ * `static` emits every token as a runtime property, so JS-driven motion reads the same values.
+ */
+@theme static {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 250ms;
+  --transition-duration-slow: 500ms;
+
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-fade-in: fade-in var(--transition-duration-base) var(--ease-out) both;
+  --animate-fade-out: fade-out var(--transition-duration-fast) var(--ease-in) both;
+  --animate-fade-in-delayed: fade-in var(--transition-duration-base) var(--ease-out) 200ms both;
+  --animate-dialog-in: dialog-in var(--transition-duration-base) var(--ease-out) both;
+  --animate-dialog-out: dialog-out var(--transition-duration-fast) var(--ease-in) both;
+  --animate-anchored-in: anchored-in var(--transition-duration-fast) var(--ease-out) both;
+  --animate-anchored-out: anchored-out var(--transition-duration-fast) var(--ease-in) both;
+  --animate-slide-in-right: slide-in-right var(--transition-duration-base) var(--ease-out) both;
+  --animate-slide-out-right: slide-out-right var(--transition-duration-base) var(--ease-in) both;
+}
+
+/* A surface anchored to a trigger rises from the side it opens on and falls back the same way. */
+@utility animate-anchored {
+  --anchored-from: 0 -4px;
+  animation: var(--animate-anchored-in);
+  &[data-side="top"] { --anchored-from: 0 4px; }
+  &[data-side="left"] { --anchored-from: 4px 0; }
+  &[data-side="right"] { --anchored-from: -4px 0; }
+  &[data-state="closed"] { animation: var(--animate-anchored-out); }
+}
+
+/* Three dots that pulse in turn: an assistant working on what comes next. */
+@utility animate-thinking {
+  animation: thinking 1.2s var(--ease-in-out) infinite;
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.4s; }
+}
+
+/* A scroll region that scrolls without a scrollbar, so content never jumps sideways. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes thinking { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; scale: 0.97; } to { opacity: 1; scale: 1; } }
+@keyframes dialog-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.97; } }
+@keyframes anchored-in { from { opacity: 0; scale: 0.97; translate: var(--anchored-from); } }
+@keyframes anchored-out { to { opacity: 0; scale: 0.97; translate: var(--anchored-from); } }
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slide-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+/* A page that runs its own scroll regions marks its root data-fill: it takes the column's height
+ * and the shell's room and footer step aside for the ones it renders itself. */
+[data-slot="page-content"]:has(> [data-fill]) {
+  height: 100%;
+}
+[data-slot="page-content"]:has(> [data-fill]) > :is([data-slot="shell-room"], [data-slot="shell-footer"]) {
+  display: none;
+}
+
+/* Reduced motion completes every motion instantly instead of switching it off, so whatever an
+ * animation reveals still ends up revealed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+
+  button:not(:disabled),
+  a,
+  [role="button"],
+  [role="option"],
+  [role="menuitem"],
+  [role="tab"],
+  select,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-synthesis: none;
+  }
+
+  [data-slot="page-content"] > * {
+    animation: var(--animate-fade-in);
+  }
+}
