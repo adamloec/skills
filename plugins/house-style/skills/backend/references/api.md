@@ -187,17 +187,19 @@ async def delete_note(note_id: uuid.UUID, user: UserDep, session: SessionDep) ->
 ## Dependencies: `api/deps/`
 
 ```python
+type SessionDep = Annotated[AsyncSession, Depends(get_session)]
+"""A database session for one request."""
+
+
 async def get_session() -> AsyncGenerator[AsyncSession]:
     """Yield a database session, closed when the request ends."""
     async with db.session_factory() as session:
         yield session
-
-
-SessionDep = Annotated[AsyncSession, Depends(get_session)]
 ```
 
-- Each provider is followed **immediately** by its `<Thing>Dep` alias. Handlers use the alias,
-  never a raw `Depends(...)` in the signature, except for a parameterized gate.
+- Each provider's `<Thing>Dep` alias is a `type` declaration in the module header, above the
+  provider it names. Handlers use the alias, never a raw `Depends(...)` in the signature,
+  except for a parameterized gate.
 - Gates are `require_<condition>`. They raise, or return the principal. A parameterized gate
   is a factory:
   ```python

@@ -12,6 +12,9 @@ from fastapi import Depends
 from {{pkg}}.api.context import Principal
 from {{pkg}}.lib.exceptions import UnauthenticatedError
 
+type UserDep = Annotated[Principal, Depends(require_user)]
+"""The verified caller of the request."""
+
 
 async def require_user() -> Principal:
     """Resolve the verified caller.
@@ -20,6 +23,3 @@ async def require_user() -> Principal:
         UnauthenticatedError: Always, until an identity verifier is configured.
     """
     raise UnauthenticatedError("No identity verifier is configured")
-
-
-UserDep = Annotated[Principal, Depends(require_user)]

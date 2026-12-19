@@ -77,7 +77,7 @@
 | `require_<condition>` | gate: raise, or return the principal (`require_user`, `require_admin_secret`) |
 | `require_<x>_permission(perm)` | factory returning an inner `async def gate(...)` |
 | `load_<thing>` | parse trusted input into a context (`load_context`) |
-| `<Thing>Dep` | the `Annotated[T, Depends(...)]` alias (`SessionDep`, `UserDep`) |
+| `<Thing>Dep` | the `type <Thing>Dep = Annotated[T, Depends(...)]` alias (`SessionDep`, `UserDep`) |
 
 **Constructors and conversions:**
 - Named constructors are classmethods: `of(...)`, `from_<source>(...)`, `for_<purpose>(...)`.
@@ -120,7 +120,8 @@ documented.
 - **Behaviour sentences:** `test_a_viewer_cannot_create_an_invoice`,
   `test_an_unknown_patch_field_is_refused_not_dropped`, `test_health_is_open_for_probes`.
 - Fixture factories are `make_<thing>`; value fixtures are plain nouns (`org_id`, `user`).
-- Module test constants: `TEST_<THING>_ID = "<prefix>_test_fixture"`.
+- Shared test values come from fixtures (`user`, `org_id`), never module constants. A test
+  id literal reads `"<prefix>_test_fixture"`.
 
 ## Env vars
 

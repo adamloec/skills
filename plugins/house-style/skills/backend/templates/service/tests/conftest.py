@@ -18,9 +18,6 @@ from {{pkg}}.api.routes import router
 from {{pkg}}.lib.exceptions import {{App}}Exception
 from {{pkg}}.models.note import Note
 
-TEST_ORG_ID = "org_test_fixture"
-TEST_USER_ID = "user_test_fixture"
-
 
 @pytest.fixture
 async def engine():
@@ -40,15 +37,15 @@ async def session(engine):
 
 @pytest.fixture
 def user() -> Principal:
-    return Principal(user_id=TEST_USER_ID, org_id=TEST_ORG_ID)
+    return Principal(user_id="user_test_fixture", org_id="org_test_fixture")
 
 
 @pytest.fixture
-def make_note(session):
-    """Seed a note row directly, bypassing the service."""
+def make_note(session, user):
+    """Seed a note row directly, bypassing the service, in the test user's organization."""
 
-    async def make(display_name: str = "Inbox", org_id: str = TEST_ORG_ID) -> Note:
-        note = Note(org_id=org_id, display_name=display_name)
+    async def make(display_name: str = "Inbox", org_id: str | None = None) -> Note:
+        note = Note(org_id=org_id or user.org_id, display_name=display_name)
         session.add(note)
         await session.commit()
         return note

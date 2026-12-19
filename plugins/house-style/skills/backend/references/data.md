@@ -38,6 +38,8 @@
   ]
   """A note id: a UUID in the database, ``note_<hex>`` on the wire."""
   ```
+  It stays an `Annotated` assignment, not a `type` declaration, because SQLModel cannot map a
+  `type` alias to a column yet.
   The parser accepts every historical form back, including a bare UUID.
 - **Identity tables** (users, orgs) may use prefixed string keys such as `user_<hex>` and
   `org_<hex>`, built by `new_<entity>_id()`. The prefix is cosmetic and never parsed.

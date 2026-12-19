@@ -41,8 +41,6 @@ from sqlmodel import SQLModel
 
 from acme_api.models.note import Note  # noqa: F401
 
-TEST_ORG_ID = "org_test_fixture"
-
 
 @pytest.fixture
 async def engine():
@@ -64,7 +62,7 @@ async def session(engine):
 def make_note(session):
     """Seed a note row directly, bypassing the service."""
 
-    async def make(display_name: str = "Inbox", org_id: str = TEST_ORG_ID) -> Note:
+    async def make(display_name: str = "Inbox", org_id: str = "org_test_fixture") -> Note:
         note = Note(org_id=org_id, display_name=display_name)
         session.add(note)
         await session.commit()

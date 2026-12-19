@@ -5,10 +5,14 @@
 1. Module docstring
 2. `from __future__ import annotations` (only when forward refs need it)
 3. Imports: stdlib, then third-party, then first-party
-4. Module constants, each followed by an attribute docstring
-5. `logger = get_logger("...")`
-6. Type aliases (`Name = Annotated[...]` plus an attribute docstring)
+4. Type aliases: `type Name = ...` declarations, each followed by an attribute docstring
+5. Module constants that several classes or functions share, each followed by an attribute
+   docstring
+6. `logger = get_logger("...")`
 7. Classes and functions, every one public and documented
+
+Nothing is assigned at module level below the header: no value sits between two classes or
+functions. See "No loose module-level values".
 
 A router module is: docstring → imports → `router = APIRouter(...)` → handlers. Nothing else
 lives in a router module.
@@ -53,6 +57,22 @@ PAGE_SIZE_MAX = 200
 
 router = APIRouter()
 ```
+
+## No loose module-level values
+
+A module assigns at its top level only in its header (type aliases, shared constants, the
+logger), plus `__all__` in a facade and `router` in a router module.
+
+- **A value one class uses belongs to that class:** a `ClassVar`, or instance state set in
+  `__init__` (a lock, a queue, a `ContextVar`).
+- **A constant used once or twice whose literal explains itself is inlined,** not named.
+- **Type aliases are `type Name = ...` declarations.** Their value is evaluated lazily, so an
+  alias can name a class or function defined further down and still sit in the header. Pydantic
+  and FastAPI accept them, discriminated unions and `Depends`/`Query` aliases included.
+- **Exception:** an alias that a SQLModel table column uses (`UTCDateTime`, a typed id) stays
+  `Name = Annotated[...]`, right after the function it wraps. SQLModel cannot map a `type`
+  alias to a column yet (0.0.51 fails in `get_sqlalchemy_type`).
+- **Tests take shared values from fixtures,** never module constants.
 
 ## Docstrings: the one rule
 
@@ -144,8 +164,9 @@ Alembic migration bodies are exempt from the no-comment rule.
   `AsyncGenerator[T]` with a single argument.
 - Use `typing.Self` for fluent and validator returns, `Literal[...]` for small closed modes, and
   `StrEnum` for vocabularies that persist.
-- Type aliases use `Name = Annotated[...]`. Do not use `type X = ...`, and do not use
-  `TypeAlias`.
+- Type aliases are `type Name = ...` declarations, in the module header. Do not use
+  `TypeAlias`, or a `Name = Annotated[...]` assignment except for a SQLModel column type (see
+  "No loose module-level values").
 - `# type: ignore[...]` always names the rule. It is a last resort.
 
 ## Formatting

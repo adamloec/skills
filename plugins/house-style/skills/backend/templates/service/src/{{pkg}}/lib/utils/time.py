@@ -24,6 +24,9 @@ def ensure_utc(value: datetime) -> datetime:
 UTCDateTime = Annotated[datetime, AfterValidator(ensure_utc)]
 """The canonical timestamp type for every model field.
 
+An assignment, not a ``type`` declaration, because SQLModel cannot map a ``type`` alias to a
+column.
+
 Validation accepts naive input (trusted as UTC) or aware input (converted) and always lands on
 aware UTC.
 """
