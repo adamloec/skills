@@ -131,6 +131,11 @@ The top-level `src/<pkg>/__init__.py` holds a one-line docstring and nothing els
 
 ## Size
 
+- **Fewer directories.** A package earns its directory only when it holds several modules. A
+  vertical that is one module stays a module (`messages.py`, not `messages/models.py` behind a
+  facade), concepts that only work together share one (tools and the loop that runs them in
+  `agent.py`), and a helper module of a function or two folds into the module that owns its
+  concept. A `models.py` inside a package is fine, and exceptions keep their `lib/exceptions/`.
 - **Modules:** median about 90 lines, p90 under 300. When a module passes about 400 lines,
   split it by concern into a package rather than adding section banners.
 - **Functions:** median 8–14 lines, p90 under 40. A long route handler means the work belongs in
