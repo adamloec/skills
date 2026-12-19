@@ -131,12 +131,14 @@ The top-level `src/<pkg>/__init__.py` holds a one-line docstring and nothing els
 
 ## Size
 
-- **One concern per file.** A vertical is a package, and each module in it holds one concern:
-  one main class with what only it uses, or a small family that only works together (an event
-  base and its kinds). Never pack unrelated classes into one file to save a directory. Models
-  live in a `models/` package inside the vertical, grouped into files by what they describe (a
-  message, its parts, a chunk), several to a file only when they are one family. The package
-  facade re-exports them, so import paths stay short. Exceptions stay in `lib/exceptions/`.
+- **A file is a concept; a folder is a subsystem.** Each module holds one concept a reader
+  would look for: the thing, its lookup and its plugin together, never one file per class and
+  never unrelated classes side by side. A package holds a subsystem with several parts or a
+  family of implementations (providers, integrations); a core concept with one file stays a
+  top-level module. New code joins the module whose concept it belongs to; a new file only for
+  a new concept, or once a module passes about 400 lines. Where the domain gives "model" another
+  meaning, as an LLM library does, name files for what they hold (`messages.py`, `prompt.py`)
+  rather than `models/`. Exceptions stay in `lib/exceptions/`.
 - **Modules:** median about 90 lines, p90 under 300. When a module passes about 400 lines,
   split it by concern into a package rather than adding section banners.
 - **Functions:** median 8–14 lines, p90 under 40. A long route handler means the work belongs in
